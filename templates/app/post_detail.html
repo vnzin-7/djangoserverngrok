@@ -1,0 +1,56 @@
+{% extends 'base.html' %} {% block title %}{{ post.titulo }} - Blog Django{% endblock %} {% block extra_style %}
+<style>
+    .post-detail {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .post-detail h1 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-size: 2.5em;
+    }
+    
+    .post-meta {
+        color: #999;
+        font-size: 0.95em;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .post-content {
+        color: #333;
+        line-height: 1.8;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+    
+    .post-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #f0f0f0;
+    }
+</style>
+{% endblock %} {% block content %}
+<div class="post-detail">
+    <h1>{{ post.titulo }}</h1>
+    <div class="post-meta">
+        📅 Criado em: {{ post.data_criacao|date:"d/m/Y H:i" }} | ✏️ Atualizado em: {{ post.data_atualizacao|date:"d/m/Y H:i" }}
+    </div>
+
+    <div class="post-content">
+        {{ post.conteudo }}
+    </div>
+
+    <div class="post-actions">
+        <a href="{% url 'post_list' %}" class="button">← Voltar</a>
+        <a href="{% url 'post_update' post.pk %}" class="button button-secondary">Editar</a>
+        <a href="{% url 'post_delete' post.pk %}" class="button button-danger">Excluir</a>
+    </div>
+</div>
+{% endblock %}

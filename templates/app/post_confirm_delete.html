@@ -1,0 +1,67 @@
+{% extends 'base.html' %} {% block title %}Excluir Post - Blog Django{% endblock %} {% block extra_style %}
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .delete-container h1 {
+        color: #856404;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+    }
+    
+    .delete-container p {
+        color: #856404;
+        margin-bottom: 20px;
+        font-size: 1.1em;
+    }
+    
+    .post-title {
+        background: white;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #333;
+    }
+    
+    .delete-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+    
+    .delete-actions form {
+        flex: 1;
+    }
+    
+    .delete-actions button,
+    .delete-actions a {
+        width: 100%;
+        padding: 12px;
+        font-size: 1em;
+    }
+</style>
+{% endblock %} {% block content %}
+<div class="delete-container">
+    <h1>⚠️ Confirmar Exclusão</h1>
+    <p>Tem certeza que deseja excluir este post?</p>
+    <div class="post-title">{{ post.titulo }}</div>
+    <p style="color: #dc3545; font-weight: bold;">Esta ação não pode ser desfeita!</p>
+
+    <div class="delete-actions">
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="button button-danger">🗑️ Excluir Permanentemente</button>
+        </form>
+        <a href="{% url 'post_detail' post.pk %}" class="button button-secondary">❌ Cancelar</a>
+    </div>
+</div>
+{% endblock %}

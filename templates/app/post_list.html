@@ -1,0 +1,79 @@
+{% extends 'base.html' %} {% block title %}Posts - Blog Django{% endblock %} {% block extra_style %}
+<style>
+    .posts-container {
+        display: grid;
+        gap: 20px;
+    }
+    
+    .post-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+    
+    .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .post-card h2 {
+        color: #667eea;
+        margin-bottom: 10px;
+        font-size: 1.5em;
+    }
+    
+    .post-card p {
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.6;
+        max-height: 100px;
+        overflow: hidden;
+    }
+    
+    .post-meta {
+        font-size: 0.9em;
+        color: #999;
+        margin-bottom: 15px;
+    }
+    
+    .post-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .empty-message {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+    }
+    
+    .empty-message p {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %} {% block content %}
+<div class="posts-container">
+    {% if posts %} {% for post in posts %}
+    <div class="post-card">
+        <h2>{{ post.titulo }}</h2>
+        <p>{{ post.conteudo|truncatewords:30 }}</p>
+        <div class="post-meta">
+            📅 {{ post.data_criacao|date:"d/m/Y H:i" }}
+        </div>
+        <div class="post-actions">
+            <a href="{% url 'post_detail' post.pk %}" class="button">Ler mais</a>
+            <a href="{% url 'post_update' post.pk %}" class="button button-secondary">Editar</a>
+            <a href="{% url 'post_delete' post.pk %}" class="button button-danger">Excluir</a>
+        </div>
+    </div>
+    {% endfor %} {% else %}
+    <div class="empty-message">
+        <p>Nenhum post encontrado 😢</p>
+        <a href="{% url 'post_create' %}" class="button">Criar o primeiro post</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
